@@ -59,3 +59,9 @@ test('whole plan card and table column are clickable areas', () => {
   }
   assert.match(html, /<td data-plan-col="supplier"[^>]*class="[^"]*cursor-pointer/);
 });
+
+test('desktop comparison table gives the feature column and each plan column equal width', () => {
+  const table = html.slice(html.indexOf('id="compare"'));
+  assert.match(table, /<table class="[^"]*\blg:table-fixed\b/);
+  assert.match(table, /<th scope="col" class="[^"]*\blg:w-1\/4\b[^"]*">기능<\/th>/);
+});
