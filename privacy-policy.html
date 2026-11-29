@@ -93,6 +93,7 @@
             <li>문의 양식 수집 항목(필수): 이름, 이메일 주소, 문의 내용(메시지)</li>
             <li>문의 양식 수집 항목(선택): 소속(회사), 역할</li>
             <li>문의 접수 시 함께 전송되는 정보: 문의가 접수된 페이지 주소, 진입 지점, 사용 중인 언어 설정</li>
+            <li>파일럿 신청 시 추가 항목: 대상 규정, 대상 규모(선박 척수 또는 제품 수 구간), 희망 시작 시기, 진행 단계(선택), 운영 환경 선호(선택)</li>
             <li>Cloudflare Web Analytics가 집계하는 페이지 이용 통계(쿠키 미사용, 개인 식별 불가), 그리고 사이트 전송·보안 처리 과정에서 Cloudflare 가 기록하는 접속 IP 및 요청 로그</li>
           </ul>
           <p class="text-slate-600 dark:text-slate-400 mb-4">
@@ -124,7 +125,7 @@
           </p>
           <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 mb-4 space-y-2">
             <li>수탁자: EmailJS (이메일 발송 서비스)</li>
-            <li>위탁 업무: 문의 양식에 입력된 이름, 이메일 주소, 소속, 역할, 문의 내용을 회사의 문의 수신 주소(info@gmmaritime.com)로 전달하는 이메일 발송. 전송은 브라우저가 아니라 회사의 서버(Cloudflare Workers)가 수행하며, 문의 양식에는 Cloudflare Turnstile 봇 차단이 적용됩니다</li>
+            <li>위탁 업무: 문의 양식에 입력된 이름, 이메일 주소, 소속, 역할, 문의 내용(파일럿 신청 시 신청 항목 포함)을 회사의 문의 수신 주소(info@gmmaritime.com)로 전달하는 이메일 발송. 전송은 브라우저가 아니라 회사의 서버(Cloudflare Workers)가 수행하며, 문의 양식에는 Cloudflare Turnstile 봇 차단이 적용됩니다</li>
             <li>수탁자: Cloudflare, Inc. (웹사이트 호스팅 · 전송 · 보안)</li>
             <li>위탁 업무: 웹사이트 호스팅과 전송, 봇 차단(Turnstile) 및 보안 처리, 페이지 이용 통계 집계(Cloudflare Web Analytics)</li>
           </ul>
@@ -162,7 +163,7 @@
           <div class="bg-slate-100 dark:bg-slate-800 p-6 rounded-xl mb-4">
             <p class="font-semibold text-slate-900 dark:text-white mb-3">EmailJS, Inc. (미국)</p>
             <dl class="text-slate-600 dark:text-slate-400 space-y-2">
-              <div><dt class="inline font-medium text-slate-800 dark:text-slate-200">이전되는 항목:</dt> <dd class="inline">문의 폼의 성명, 이메일, 소속, 역할, 문의 내용, 문의 출처 페이지</dd></div>
+              <div><dt class="inline font-medium text-slate-800 dark:text-slate-200">이전되는 항목:</dt> <dd class="inline">문의 폼의 성명, 이메일, 소속, 역할, 문의 내용, 문의 출처 페이지, 진입 지점, 언어 설정, 파일럿 신청 항목</dd></div>
               <div><dt class="inline font-medium text-slate-800 dark:text-slate-200">이전 국가·시기·방법:</dt> <dd class="inline">미국 / 문의 폼 전송 시 암호화된 네트워크(HTTPS)로 전송</dd></div>
               <div><dt class="inline font-medium text-slate-800 dark:text-slate-200">이용 목적:</dt> <dd class="inline">회사의 문의 수신 주소(info@gmmaritime.com)로 문의 메일 발송 대행</dd></div>
               <div><dt class="inline font-medium text-slate-800 dark:text-slate-200">보유·이용 기간:</dt> <dd class="inline">발송 처리 후 EmailJS 의 로그 보관 정책에 따름</dd></div>
@@ -207,12 +208,13 @@
             <li>2026년 10월 17일: "7. 개인정보의 국외 이전" 항목 신설 및 이후 항목 번호 조정</li>
             <li>2026년 10월 18일: Google Analytics 및 쿠키 동의 배너 제거. 이용 통계는 쿠키 없는 Cloudflare Web Analytics 로만 집계</li>
             <li>2026년 10월 18일: 웹 글꼴을 자체 호스팅으로 전환하여 Google 국외 이전 항목 삭제</li>
+            <li>2026년 11월 29일: 파일럿 신청 양식의 추가 수집 항목 명시 (수집 항목, 처리 위탁, 국외 이전 항목에 반영)</li>
           </ul>
 
           <div class="border-t border-slate-200 dark:border-slate-700 pt-8 mt-12">
             <p class="text-sm text-slate-500 dark:text-slate-400">
               시행일자: 2026년 10월 9일<br />
-              최종 변경일자: 2026년 10월 18일
+              최종 변경일자: 2026년 11월 29일
             </p>
           </div>
 

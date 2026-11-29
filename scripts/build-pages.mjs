@@ -56,6 +56,9 @@ for (const page of PAGES) {
     if (lang === 'en') fontLink.remove();
     else fontLink.attr('href', `assets/fonts/${lang}.css`);
 
+    // 번역 전의 한국어 전용 블록(예: 한국어로만 있는 페이지로 가는 안내)은 다른 언어 페이지에서 뺍니다.
+    $('[data-ko-only]').remove();
+
     // data-i18n* 치환 (assets/js/i18n.js applyTranslations 와 같은 규칙)
     $('[data-i18n]').each((_, el) => {
       const value = getNested(dict, $(el).attr('data-i18n'));

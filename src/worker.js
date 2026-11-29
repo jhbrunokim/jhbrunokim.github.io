@@ -16,6 +16,8 @@
 //   EMAILJS_TEMPLATE_ID   EmailJS 템플릿 ID
 //   EMAILJS_API_URL       (선택) 테스트용 엔드포인트 오버라이드
 
+import { formatPilotBlock, parsePilot } from './pilot.mjs';
+
 const TURNSTILE_SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const EMAILJS_SEND = 'https://api.emailjs.com/api/v1.0/email/send';
 const TURNSTILE_ACTION = 'contact';
@@ -99,12 +101,18 @@ async function handleContact(request, env) {
     return json({ ok: false, error: 'validation', detail: validationError }, 400);
   }
 
+  // 파일럿 신청 항목 (선택). 목록 밖의 값이 오면 메일을 보내지 않습니다.
+  const pilotResult = parsePilot(body.pilot);
+  if (!pilotResult.ok) {
+    return json({ ok: false, error: 'validation', detail: pilotResult.error }, 400);
+  }
+
   const verified = await verifyTurnstile(token, request, env);
   if (!verified) {
     return json({ ok: false, error: 'captcha' }, 403);
   }
 
-  const sent = await sendEmail(fields, source, env);
+  const sent = await sendEmail(fields, source, env, pilotResult.pilot);
   if (!sent) {
     return json({ ok: false, error: 'send' }, 502);
   }
@@ -170,7 +178,7 @@ async function verifyTurnstile(token, request, env) {
   return true;
 }
 
-async function sendEmail(fields, source, env) {
+async function sendEmail(fields, source, env, pilot = null) {
   const required = ['EMAILJS_PRIVATE_KEY', 'EMAILJS_PUBLIC_KEY', 'EMAILJS_SERVICE_ID', 'EMAILJS_TEMPLATE_ID'];
   for (const key of required) {
     if (!env[key]) {
@@ -185,7 +193,8 @@ async function sendEmail(fields, source, env) {
     `${fields.message}\n\n──────────\n` +
     `[소속] ${fields.company || '-'} · [역할] ${fields.role || '-'}\n` +
     `[문의 출처] ${source.page || '-'}\n` +
-    `[진입 지점] ${source.entry || '-'} · [언어] ${source.lang || '-'}`;
+    `[진입 지점] ${source.entry || '-'} · [언어] ${source.lang || '-'}` +
+    (pilot ? `\n${formatPilotBlock(pilot)}` : '');
 
   const payload = {
     service_id: env.EMAILJS_SERVICE_ID,
