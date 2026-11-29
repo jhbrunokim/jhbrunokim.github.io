@@ -2,7 +2,22 @@
 
 // Korean-only root pages: links to them keep no language prefix.
 // Must match KO_ONLY_PAGES in scripts/lib/site.mjs.
-const KO_ONLY_PAGES = ['404.html', 'harborproof.html', 'harborproof-pricing.html'];
+const KO_ONLY_PAGES = [
+  '404.html',
+  'harborproof.html',
+  'harborproof-pricing.html',
+  'harborproof-addon-intelligence.html',
+  'harborproof-addon-storage.html',
+  'harborproof-addon-premium-support.html',
+  'harborproof-addon-api.html',
+  'harborproof-addon-sso.html',
+  'harborproof-addon-custom-templates.html',
+  'harborproof-addon-dedicated.html',
+  'harborproof-addon-air-gapped.html',
+  'harborproof-addon-customer-keys.html',
+  'harborproof-addon-expert-services.html',
+  'harborproof-addon-partners.html',
+];
 
 class LayoutManager {
   constructor() {
@@ -332,7 +347,7 @@ class LayoutManager {
       // articles.html / article.html → Insights) and, on services.html,
       // maritime.html and the five service pages, the dropdown toggle
       const fileName = window.location.pathname.split('/').pop();
-      const isHarborProofPage = /^harborproof(-pricing)?\.html$/.test(fileName);
+      const isHarborProofPage = /^harborproof(-pricing|-addon-[a-z-]+)?\.html$/.test(fileName);
       setActive(isArticlesPage ? 'articles.html' : isHarborProofPage ? 'harborproof.html' : fileName);
       return;
     }

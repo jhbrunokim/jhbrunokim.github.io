@@ -1,11 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { KO_ONLY_PAGES, PAGES, ROOT } from '../scripts/lib/site.mjs';
 
 // 제품 소개 · 요금 안내 페이지의 문구 규칙. 페이지 파일이 아직 없으면 그 검사는 건너뜁니다.
-const GUARDED = ['harborproof.html', 'harborproof-pricing.html'];
+const ADDONS = [
+  'intelligence', 'storage', 'premium-support', 'api', 'sso', 'custom-templates',
+  'dedicated', 'air-gapped', 'customer-keys', 'expert-services', 'partners',
+].map((slug) => `harborproof-addon-${slug}.html`);
+const MAIN = ['harborproof.html', 'harborproof-pricing.html'];
+// 루트의 harborproof*.html 전부 (아직 없는 추가 기능 페이지도 목록에 넣어 둡니다)
+const GUARDED = [...new Set([...MAIN, ...ADDONS, ...readdirSync(ROOT).filter((f) => /^harborproof.*\.html$/.test(f))])];
 
 const PRICE_PATTERNS = [
   /[₩$€]\s?\d/,
@@ -48,8 +54,13 @@ test('harborproof-pricing.html: pilot is labelled paid', { skip: load('harborpro
 });
 
 test('site lists pages as Korean-only', () => {
-  for (const file of GUARDED) {
+  for (const file of [...MAIN, ...ADDONS]) {
     assert.ok(KO_ONLY_PAGES.includes(file), `${file} missing from KO_ONLY_PAGES`);
     assert.ok(!PAGES.includes(file.replace(/\.html$/, '')), `${file} must not be in PAGES`);
   }
+});
+
+test('every add-on page exists', () => {
+  const missing = ADDONS.filter((f) => !existsSync(join(ROOT, f)));
+  assert.deepEqual(missing, []);
 });
