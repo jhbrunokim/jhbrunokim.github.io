@@ -10,6 +10,7 @@
 //
 //   node scripts/fetch-fonts.mjs             글꼴 받고 CSS 생성
 //   node scripts/fetch-fonts.mjs --no-500    CJK 본문 글꼴의 500 굵기를 뺌 (용량이 클 때)
+//   node scripts/fetch-fonts.mjs --only diagram   한 시트만 다시 받음 (다른 글꼴 파일은 건드리지 않음)
 //
 // 생성물:
 //   assets/fonts/base.css       Inter · Space Grotesk (모든 페이지)
@@ -17,6 +18,7 @@
 //   assets/fonts/zh.css         Noto Sans SC            (중국어 페이지)
 //   assets/fonts/ja.css         Noto Sans JP            (일본어 페이지)
 //   assets/fonts/watermark.css  홈 문의 섹션 워터마크 전용 서체 (index.html, 비동기 로드)
+//   assets/fonts/diagram.css    아티클 손그림 도식(Mermaid) 글씨체 Gaegu (아티클 페이지)
 //
 // Google 은 가변 글꼴(Inter · Noto Sans 계열)이면 여러 굵기에 같은 woff2 를 돌려주므로 URL 기준으로 한 번만
 // 받고, 파일 이름은 <family-slug>-<weight|var>[-italic]-<서브셋 번호>.woff2 로 결정적으로 붙입니다.
@@ -32,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets', 'fonts');
 const DROP_500 = process.argv.includes('--no-500');
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 
 // Google 이 woff2 + unicode-range 분할을 돌려주도록 최신 Chrome UA 를 보냅니다.
 const UA =
@@ -58,6 +61,7 @@ const SHEETS = {
     'ZCOOL+QingKe+HuangYou',
     'Dela+Gothic+One',
   ],
+  diagram: ['Gaegu:wght@400;700'],
 };
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -150,14 +154,22 @@ async function runPool(items, worker) {
   return results;
 }
 
-// 이전 결과 정리 (CSS · woff2 모두 다시 만듭니다)
-if (existsSync(OUT)) rmSync(OUT, { recursive: true });
+if (ONLY && !SHEETS[ONLY]) throw new Error(`unknown sheet: ${ONLY} (one of ${Object.keys(SHEETS).join(', ')})`);
+const selected = ONLY ? { [ONLY]: SHEETS[ONLY] } : SHEETS;
+
+// 이전 결과 정리. 전체 실행이면 CSS · woff2 를 모두 다시 만들고, --only 면 그 시트의 CSS 와 family 폴더만 지웁니다.
+if (!ONLY && existsSync(OUT)) rmSync(OUT, { recursive: true });
 mkdirSync(OUT, { recursive: true });
 
 const sheetFaces = {};
-for (const [name, families] of Object.entries(SHEETS)) {
+for (const [name, families] of Object.entries(selected)) {
   sheetFaces[name] = parseFaces(await fetchCss(families));
   console.log(`${name}.css: ${sheetFaces[name].length} @font-face`);
+}
+if (ONLY) {
+  for (const fam of new Set(Object.values(sheetFaces).flat().map((f) => slug(f.family)))) {
+    rmSync(join(OUT, fam), { recursive: true, force: true });
+  }
 }
 assignNames(Object.values(sheetFaces).flat());
 const cssOut = Object.fromEntries(Object.entries(sheetFaces).map(([name, faces]) => [name, buildCss(name, faces)]));
@@ -191,7 +203,8 @@ if (total > 40 * 1024 * 1024 && !DROP_500) {
   console.warn('warning: over 40 MB. Consider: node scripts/fetch-fonts.mjs --no-500');
 }
 
-// 무결성 확인용: 파일 목록 해시 (같은 입력이면 같은 값)
+// 무결성 확인용: 파일 목록 해시 (같은 입력이면 같은 값). --only 실행에서는 의미가 없으므로 건너뜁니다.
+if (ONLY) process.exit(0);
 const manifest = createHash('sha256');
 for (const f of readdirSync(OUT).sort()) manifest.update(f + ':' + statSync(join(OUT, f)).size + '\n');
 console.log(`manifest sha256 ${manifest.digest('hex').slice(0, 16)}`);
