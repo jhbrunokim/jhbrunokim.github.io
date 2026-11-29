@@ -1,4 +1,9 @@
 // Layout Manager - Loads navbar and footer components
+
+// Korean-only root pages: links to them keep no language prefix.
+// Must match KO_ONLY_PAGES in scripts/lib/site.mjs.
+const KO_ONLY_PAGES = ['404.html', 'harborproof.html', 'harborproof-pricing.html'];
+
 class LayoutManager {
   constructor() {
     this.init();
@@ -60,7 +65,7 @@ class LayoutManager {
     if (/^(en|zh|ja)\//.test(href)) return href;
     const file = href.split(/[?#]/)[0];
     if (!/\.html$/.test(file)) return href;
-    if (file === '404.html') return href;
+    if (KO_ONLY_PAGES.includes(file)) return href;
     if (file === 'privacy-policy.html') return `en/${href}`;
     return `${lang}/${href}`;
   }
@@ -142,9 +147,10 @@ class LayoutManager {
     const dialog = document.getElementById('contact-modal');
     if (!dialog || typeof dialog.showModal !== 'function') return;
 
-    const open = (source) => {
+    const open = (source, mode = 'default') => {
       dialog.dataset.source = source;
       if (dialog.open) return;
+      this.setContactMode(dialog, mode);
       dialog.showModal();
       document.documentElement.classList.add('overflow-hidden');
       dialog.querySelector('input:not([type="hidden"])')?.focus();
@@ -165,11 +171,39 @@ class LayoutManager {
       const link = e.target.closest('a[href$="#contact"]');
       if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      open(this.contactSource(link));
+      open(this.contactSource(link), link.dataset.contactMode);
     });
 
     // Direct visits to index.html#contact (e.g. shared links)
     if (window.location.hash === '#contact') open('direct-link');
+  }
+
+  // Product pages open the modal as a product inquiry or a pilot request
+  // (data-contact-mode on the link). The pilot fields stay disabled in every
+  // other mode, so they are neither validated nor sent.
+  setContactMode(dialog, mode) {
+    const MODES = {
+      harborproof: { subject: 'HarborProof 문의', title: 'HarborProof 문의' },
+      pilot: { subject: 'HarborProof 파일럿 신청', title: '유료 파일럿 신청' },
+    };
+    const subject = dialog.querySelector('input[name="subject"]');
+    const title = dialog.querySelector('#contact-modal-title');
+    const pilotFields = dialog.querySelector('[data-pilot-fields]');
+    if (subject && subject.dataset.default === undefined) subject.dataset.default = subject.value;
+
+    const config = MODES[mode];
+    dialog.dataset.mode = config ? mode : 'default';
+    if (subject) subject.value = config ? config.subject : subject.dataset.default;
+    if (title) {
+      if (config && title.dataset.default === undefined) title.dataset.default = title.textContent;
+      if (config) title.textContent = config.title;
+      else if (title.dataset.default !== undefined) title.textContent = title.dataset.default;
+    }
+    if (pilotFields) {
+      const on = mode === 'pilot';
+      pilotFields.hidden = !on;
+      pilotFields.disabled = !on;
+    }
   }
 
   // Arriving from another page (e.g. about.html#journey), the browser jumps to

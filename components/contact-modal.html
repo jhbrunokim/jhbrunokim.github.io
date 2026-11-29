@@ -81,6 +81,63 @@
         </select>
       </div>
       <input type="hidden" name="subject" value="고객 문의" />
+      <!-- Pilot request fields: shown only when opened with data-contact-mode="pilot" (layout.js). Korean pages only, so no data-i18n. -->
+      <fieldset data-pilot-fields hidden disabled class="mb-4">
+        <legend class="sr-only">파일럿 신청 정보</legend>
+        <p class="mb-4 rounded-lg bg-slate-100 dark:bg-slate-800/60 px-4 py-3 text-sm text-slate-700 dark:text-slate-300">유료 파일럿이며, 범위·일정·조건은 상담 후 협의합니다.</p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="contact-modal-pilotRegulation" class="block mb-1 text-sm text-slate-600 dark:text-slate-400">대상 규정</label>
+            <select id="contact-modal-pilotRegulation" name="pilotRegulation" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 dark:text-white transition-colors">
+              <option value="">선택해 주십시오</option>
+              <option value="E26">E26</option>
+              <option value="E27">E27</option>
+              <option value="both">E26 · E27 모두</option>
+              <option value="unsure">잘 모르겠음</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="contact-modal-pilotScale" class="block mb-1 text-sm text-slate-600 dark:text-slate-400">대상 규모 (조선소·선사는 선박 척수, 제조사는 제품 수)</label>
+            <select id="contact-modal-pilotScale" name="pilotScale" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 dark:text-white transition-colors">
+              <option value="">선택해 주십시오</option>
+              <option value="1">1</option>
+              <option value="2-5">2–5</option>
+              <option value="6-20">6–20</option>
+              <option value="20+">20 이상</option>
+            </select>
+          </div>
+          <div>
+            <label for="contact-modal-pilotStart" class="block mb-1 text-sm text-slate-600 dark:text-slate-400">희망 시작 시기</label>
+            <select id="contact-modal-pilotStart" name="pilotStart" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 dark:text-white transition-colors">
+              <option value="">선택해 주십시오</option>
+              <option value="within-1m">1개월 이내</option>
+              <option value="within-3m">3개월 이내</option>
+              <option value="within-6m">6개월 이내</option>
+              <option value="undecided">미정</option>
+            </select>
+          </div>
+          <div>
+            <label for="contact-modal-pilotStage" class="block mb-1 text-sm text-slate-600 dark:text-slate-400">진행 단계 (선택)</label>
+            <select id="contact-modal-pilotStage" name="pilotStage" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 dark:text-white transition-colors">
+              <option value="">선택 안 함</option>
+              <option value="pre-contract">계약 전</option>
+              <option value="design">설계 중</option>
+              <option value="construction">건조 중</option>
+              <option value="operation">운항 중</option>
+            </select>
+          </div>
+          <div>
+            <label for="contact-modal-pilotEnvironment" class="block mb-1 text-sm text-slate-600 dark:text-slate-400">운영 환경 선호 (선택)</label>
+            <select id="contact-modal-pilotEnvironment" name="pilotEnvironment" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-ocean-500 dark:text-white transition-colors">
+              <option value="">선택 안 함</option>
+              <option value="cloud">클라우드</option>
+              <option value="dedicated">전용 환경</option>
+              <option value="air-gapped">폐쇄망</option>
+              <option value="undecided">미정</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
       <label for="contact-modal-message" class="sr-only" data-i18n="contactSection.messageLabel">메시지</label>
       <textarea
         id="contact-modal-message"

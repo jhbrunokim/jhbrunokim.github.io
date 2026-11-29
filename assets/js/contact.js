@@ -166,6 +166,20 @@ class ContactFormManager {
       role: formData.get('role') || '',
     };
 
+    // Pilot request fields, sent only when the modal was opened in pilot mode
+    // (layout.js enables the fieldset). Values are the English codes that
+    // src/pilot.mjs accepts.
+    const pilotFields = form.querySelector('[data-pilot-fields]:not([disabled])');
+    if (pilotFields) {
+      data.pilot = {
+        regulation: formData.get('pilotRegulation') || '',
+        scale: formData.get('pilotScale') || '',
+        start: formData.get('pilotStart') || '',
+        stage: formData.get('pilotStage') || '',
+        environment: formData.get('pilotEnvironment') || '',
+      };
+    }
+
     // Consent gate (PIPA): checked first so the message is specific. The
     // value is never sent to the server.
     const consent = form.querySelector('[name="privacyConsent"]');
@@ -228,6 +242,7 @@ class ContactFormManager {
   }
 
   validateForm(data) {
+    if (data.pilot && !(data.pilot.regulation && data.pilot.scale && data.pilot.start)) return false;
     return data.name &&
       data.email &&
       data.subject &&
