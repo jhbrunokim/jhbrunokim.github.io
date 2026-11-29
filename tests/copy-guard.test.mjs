@@ -6,8 +6,8 @@ import { KO_ONLY_PAGES, PAGES, ROOT } from '../scripts/lib/site.mjs';
 
 // 제품 소개 · 요금 안내 페이지의 문구 규칙. 페이지 파일이 아직 없으면 그 검사는 건너뜁니다.
 const ADDONS = [
-  'intelligence', 'storage', 'premium-support', 'api', 'sso', 'custom-templates',
-  'dedicated', 'air-gapped', 'customer-keys', 'expert-services', 'partners',
+  'intelligence', 'storage', 'premium-support', 'integration', 'dedicated',
+  'custom-templates', 'expert-services',
 ].map((slug) => `harborproof-addon-${slug}.html`);
 const MAIN = ['harborproof.html', 'harborproof-pricing.html'];
 // 루트의 harborproof*.html 전부 (아직 없는 추가 기능 페이지도 목록에 넣어 둡니다)
@@ -63,4 +63,9 @@ test('site lists pages as Korean-only', () => {
 test('every add-on page exists', () => {
   const missing = ADDONS.filter((f) => !existsSync(join(ROOT, f)));
   assert.deepEqual(missing, []);
+});
+
+test('no stale add-on pages from the 11-card layout', () => {
+  const stale = readdirSync(ROOT).filter((f) => /^harborproof-addon-.*\.html$/.test(f) && !ADDONS.includes(f));
+  assert.deepEqual(stale, []);
 });

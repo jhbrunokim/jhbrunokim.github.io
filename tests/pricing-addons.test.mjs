@@ -6,10 +6,10 @@ import { ROOT } from '../scripts/lib/site.mjs';
 
 const html = readFileSync(join(ROOT, 'harborproof-pricing.html'), 'utf8');
 
-test('add-on grid links to all 11 add-on pages, each of which exists', () => {
+test('add-on grid links to all 7 add-on pages, each of which exists', () => {
   const grid = html.slice(html.indexOf('id="addons"'), html.indexOf('id="compare"'));
   const links = [...new Set([...grid.matchAll(/href="(harborproof-addon-[a-z-]+\.html)"/g)].map((m) => m[1]))];
-  assert.equal(links.length, 11);
+  assert.equal(links.length, 7);
   for (const file of links) assert.ok(existsSync(join(ROOT, file)), `${file} missing`);
 });
 
@@ -20,4 +20,26 @@ test('comparison table shows the included storage per plan', () => {
 test('add-on rows in the comparison table are labelled as add-ons', () => {
   const table = html.slice(html.indexOf('id="compare"'));
   assert.match(table, />추가 기능</);
+});
+
+test('table add-on links go straight to the matching add-on page', () => {
+  const table = html.slice(html.indexOf('id="compare"'));
+  const targets = [...table.matchAll(/<a href="([^"]+)"[^>]*>추가 기능<\/a>/g)].map((m) => m[1]);
+  assert.ok(targets.length > 0);
+  for (const t of targets) {
+    assert.match(t, /^harborproof-addon-[a-z-]+\.html(#[a-z-]+)?$/);
+    assert.ok(existsSync(join(ROOT, t.split('#')[0])), `${t} missing`);
+  }
+});
+
+test('plan selection: cards, table headers and every table cell carry the plan', () => {
+  for (const plan of ['supplier', 'project', 'enterprise']) {
+    assert.match(html, new RegExp(`data-plan-card="${plan}"`));
+    assert.match(html, new RegExp(`<button[^>]*data-plan-select="${plan}"[^>]*aria-pressed="${plan === 'project'}"`));
+  }
+  const table = html.slice(html.indexOf('id="compare"'), html.indexOf('</table>', html.indexOf('id="compare"')));
+  const rows = [...table.matchAll(/<tr class="border-b[\s\S]*?<\/tr>/g)].map((m) => m[0]);
+  assert.ok(rows.length > 40);
+  for (const row of rows) assert.equal((row.match(/data-plan-col="/g) || []).length, 3);
+  assert.match(html, /<script src="assets\/js\/pricing-plans\.js"/);
 });

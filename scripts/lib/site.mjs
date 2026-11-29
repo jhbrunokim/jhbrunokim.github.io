@@ -32,14 +32,10 @@ export const KO_ONLY_PAGES = [
   'harborproof-addon-intelligence.html',
   'harborproof-addon-storage.html',
   'harborproof-addon-premium-support.html',
-  'harborproof-addon-api.html',
-  'harborproof-addon-sso.html',
-  'harborproof-addon-custom-templates.html',
+  'harborproof-addon-integration.html',
   'harborproof-addon-dedicated.html',
-  'harborproof-addon-air-gapped.html',
-  'harborproof-addon-customer-keys.html',
+  'harborproof-addon-custom-templates.html',
   'harborproof-addon-expert-services.html',
-  'harborproof-addon-partners.html',
 ];
 // 개인정보처리방침은 한국어 · 영어만 있습니다. 중문 · 일문 페이지도 영문판(en/)으로 링크합니다.
 export const PRIVACY_PAGE = 'privacy-policy.html';

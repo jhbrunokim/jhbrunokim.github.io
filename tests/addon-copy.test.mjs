@@ -13,7 +13,7 @@ test('storage: full storage never blocks submissions or the files they need', ()
 });
 
 test('sso: multi-factor sign-in stays required with SSO', () => {
-  const t = text('harborproof-addon-sso.html');
+  const t = text('harborproof-addon-integration.html');
   assert.ok(!t.includes('인증 정책을 함께 확인해 정합니다'));
   assert.match(t, /다단계 인증[^.]*유지/);
 });

@@ -9,14 +9,10 @@ const KO_ONLY_PAGES = [
   'harborproof-addon-intelligence.html',
   'harborproof-addon-storage.html',
   'harborproof-addon-premium-support.html',
-  'harborproof-addon-api.html',
-  'harborproof-addon-sso.html',
-  'harborproof-addon-custom-templates.html',
+  'harborproof-addon-integration.html',
   'harborproof-addon-dedicated.html',
-  'harborproof-addon-air-gapped.html',
-  'harborproof-addon-customer-keys.html',
+  'harborproof-addon-custom-templates.html',
   'harborproof-addon-expert-services.html',
-  'harborproof-addon-partners.html',
 ];
 
 class LayoutManager {
