@@ -13,8 +13,10 @@ test('add-on grid links to all 7 add-on pages, each of which exists', () => {
   for (const file of links) assert.ok(existsSync(join(ROOT, file)), `${file} missing`);
 });
 
-test('comparison table shows the included storage per plan', () => {
-  assert.match(html, /기본 제공 저장 용량/);
+test('comparison table shows the included storage per plan as varying with scale, not a fixed number', () => {
+  const row = html.slice(html.indexOf('기본 제공 저장 용량'), html.indexOf('</tr>', html.indexOf('기본 제공 저장 용량')));
+  assert.equal((row.match(/규모에 따라 변동/g) || []).length, 3);
+  assert.doesNotMatch(html, /○○|\d+\s*GB/);
 });
 
 test('add-on rows in the comparison table are labelled as add-ons', () => {
@@ -44,10 +46,11 @@ test('plan selection: cards, table headers and every table cell carry the plan',
   assert.match(html, /<script src="assets\/js\/pricing-plans\.js"/);
 });
 
-test('plan highlight is about 15% lighter/darker than the page (ocean-200 light, ocean-800 dark)', () => {
-  assert.match(html, /data-\[selected\]:bg-ocean-200/);
-  assert.match(html, /dark:data-\[selected\]:bg-ocean-800/);
-  assert.doesNotMatch(html, /data-\[selected\]:bg-ocean-50\b|bg-ocean-950\/60/);
+test('plan highlight is a subtle ~10% lightness step (solid ocean-200 at 75% on white, ocean-800 at 65% on slate-900)', () => {
+  // solid colours, not /opacity: the sticky header must stay opaque over scrolled rows
+  assert.match(html, /data-\[selected\]:bg-\[#c6e0f8\]/);
+  assert.match(html, /dark:data-\[selected\]:bg-\[#0b3253\]/);
+  assert.doesNotMatch(html, /data-\[selected\]:bg-ocean-(50|200|800)\b/);
 });
 
 test('whole plan card and table column are clickable areas', () => {

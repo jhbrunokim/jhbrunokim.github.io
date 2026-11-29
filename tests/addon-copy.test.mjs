@@ -26,6 +26,13 @@ test('pricing: copy matches the add-on model', () => {
   assert.ok(!/전용 환경, 데이터 저장 지역, 폐쇄망 설치는 도입할 때 협의/.test(t));
 });
 
+test('storage: base storage is set by company and project scale, not by plan name', () => {
+  const t = text('harborproof-addon-storage.html');
+  assert.match(t, /규모에 맞춰/);
+  assert.ok(!t.includes('구성별 용량은 구성 비교표에서'), 'no fixed per-plan numbers to look up');
+  assert.ok(!text('harborproof-pricing.html').includes('구성별 기본 제공 용량'));
+});
+
 test('add-on pages avoid guarantee wording', () => {
   for (const f of ['harborproof-addon-premium-support.html', 'harborproof-addon-storage.html']) {
     const t = text(f);
