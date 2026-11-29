@@ -207,30 +207,45 @@
     <section class="py-20 md:py-24 bg-white dark:bg-slate-900">
       <div class="max-w-7xl mx-auto px-6">
         <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white [word-break:keep-all]">한 프로젝트에 참여하는 모두를 한 공간에</h2>
-        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">조선소가 프로젝트를 열면 조사 업체와 기자재 제조사가 협업자로 참여합니다. 자료를 메일로 주고받지 않아도 됩니다.</p>
-        <div class="mt-12 grid gap-4 md:grid-cols-[1fr_auto_1.2fr_auto_1fr] md:items-center" role="list" aria-label="참여자 연결 관계">
-          <div role="listitem" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 text-center">
-            <i data-lucide="cpu" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <p class="mt-3 font-bold text-slate-900 dark:text-white">기자재 제조사</p>
-            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">E27 제품 문서 제공</p>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">기자재 제조사 · 조선소 · 조사 업체가 같은 프로젝트에 들어와 각자 맡은 문서를 준비합니다. 자료를 메일로 주고받지 않아도 되고, 완성된 문서는 선급 제출로 이어집니다.</p>
+        <div data-diagram="participants" class="mt-12">
+          <ul class="grid gap-4 md:grid-cols-3" aria-label="HarborProof를 함께 쓰는 참여자">
+            <li data-party="supplier" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 text-center">
+              <i data-lucide="cpu" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
+              <p class="mt-3 font-bold text-slate-900 dark:text-white">기자재 제조사</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">E27 제품 문서를 올리고 관리</p>
+            </li>
+            <li data-party="shipyard" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 text-center">
+              <i data-lucide="ship" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
+              <p class="mt-3 font-bold text-slate-900 dark:text-white">조선소</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">E26 제출 문서 패키지 완성</p>
+            </li>
+            <li data-party="surveyor" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 text-center">
+              <i data-lucide="clipboard-check" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
+              <p class="mt-3 font-bold text-slate-900 dark:text-white">조사 · 검증 업체</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">현장 조사와 증빙을 기록</p>
+            </li>
+          </ul>
+          <div class="grid justify-items-center py-3 md:grid-cols-3" aria-hidden="true">
+            <span class="hidden md:block"><i data-lucide="arrow-up-down" class="w-5 h-5 text-slate-400"></i></span>
+            <i data-lucide="arrow-up-down" class="w-5 h-5 text-slate-400"></i>
+            <span class="hidden md:block"><i data-lucide="arrow-up-down" class="w-5 h-5 text-slate-400"></i></span>
           </div>
-          <i data-lucide="arrow-right" class="hidden md:block w-6 h-6 text-slate-400" aria-hidden="true"></i>
-          <div role="listitem" class="rounded-2xl bg-ocean-900 p-6 text-center">
+          <div data-platform class="rounded-2xl bg-ocean-900 px-6 py-6 text-center">
             <p class="font-display text-lg font-bold text-white">HarborProof</p>
-            <p class="mt-1 text-sm text-slate-300">프로젝트 협업 공간</p>
-            <div class="mt-4 border-t border-white/20 pt-4">
-              <i data-lucide="ship" class="mx-auto w-6 h-6 text-ocean-200"></i>
-              <p class="mt-2 font-bold text-white">조선소</p>
-              <p class="mt-1 text-sm text-slate-300">E26 제출 문서 패키지</p>
-            </div>
+            <p class="mt-1 text-sm font-semibold text-ocean-200">프로젝트 협업 플랫폼</p>
+            <p class="mt-2 text-sm text-slate-300 [word-break:keep-all]">같은 프로젝트 · 같은 최신 자료 · 권한에 맞춘 공유</p>
           </div>
-          <i data-lucide="arrow-left" class="hidden md:block w-6 h-6 text-slate-400" aria-hidden="true"></i>
-          <div role="listitem" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 text-center">
-            <i data-lucide="clipboard-check" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <p class="mt-3 font-bold text-slate-900 dark:text-white">조사 · 검증 업체</p>
-            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">현장 조사와 증빙</p>
+          <div class="flex flex-col items-center gap-1 py-3 text-sm font-semibold text-slate-500 dark:text-slate-400" aria-hidden="true">
+            <i data-lucide="arrow-down" class="w-5 h-5 text-slate-400"></i>
+            <span>제출</span>
           </div>
-        </div>
+          <div data-destination="class" class="mx-auto max-w-md rounded-2xl border-2 border-dashed border-ocean-700/40 dark:border-ocean-300/40 p-6 text-center">
+            <i data-lucide="flag" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
+            <p class="mt-3 font-bold text-slate-900 dark:text-white">선급 제출</p>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">완성된 E26 · E27 문서를 선급에 제출해 마무리합니다</p>
+          </div>
+        </div><!-- /diagram -->
       </div>
     </section>
 
