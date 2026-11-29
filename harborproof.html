@@ -208,43 +208,154 @@
       <div class="max-w-7xl mx-auto px-6">
         <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white [word-break:keep-all]">한 프로젝트에 참여하는 모두를 한 공간에</h2>
         <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">기자재 제조사 · 조선소 · 조사 업체가 같은 프로젝트에 들어와 각자 맡은 문서를 준비합니다. 자료를 메일로 주고받지 않아도 되고, 완성된 문서는 선급 제출로 이어집니다.</p>
-        <div data-diagram="participants" class="mt-12">
-          <ul class="grid gap-4 md:grid-cols-3" aria-label="HarborProof를 함께 쓰는 참여자">
-            <li data-party="supplier" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 text-center">
-              <i data-lucide="cpu" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-              <p class="mt-3 font-bold text-slate-900 dark:text-white">기자재 제조사</p>
-              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">E27 제품 문서를 올리고 관리</p>
-            </li>
-            <li data-party="shipyard" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 text-center">
-              <i data-lucide="ship" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-              <p class="mt-3 font-bold text-slate-900 dark:text-white">조선소</p>
-              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">E26 제출 문서 패키지 완성</p>
-            </li>
-            <li data-party="surveyor" class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 text-center">
-              <i data-lucide="clipboard-check" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-              <p class="mt-3 font-bold text-slate-900 dark:text-white">조사 · 검증 업체</p>
-              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">현장 조사와 증빙을 기록</p>
-            </li>
+        <div data-diagram="hexagonal" class="mt-12">
+          <ul class="sr-only">
+            <li>함께 쓰는 참여자: 기자재 제조사(E27 제품 문서를 올리고 관리), 조선소(E26 제출 문서 패키지 완성), 조사 · 검증 업체(현장 조사와 증빙을 기록)</li>
+            <li>HarborProof: 참여 · 연결, 협업 · 관리 층을 거쳐 모든 자료가 핵심인 E26 / E27 대응 문서로 모입니다.</li>
+            <li>이어지는 곳: 사내 시스템(사내 계정 · 시스템 연동, ERP · 그룹웨어), 선급 제출(완성된 E26 · E27 문서로 마무리, 선급), 전문 서비스(진단 · 이관 · 검토 지원, 협력 업체)</li>
           </ul>
-          <div class="grid justify-items-center py-3 md:grid-cols-3" aria-hidden="true">
-            <span class="hidden md:block"><i data-lucide="arrow-up-down" class="w-5 h-5 text-slate-400"></i></span>
-            <i data-lucide="arrow-up-down" class="w-5 h-5 text-slate-400"></i>
-            <span class="hidden md:block"><i data-lucide="arrow-up-down" class="w-5 h-5 text-slate-400"></i></span>
-          </div>
-          <div data-platform class="rounded-2xl bg-ocean-900 px-6 py-6 text-center">
-            <p class="font-display text-lg font-bold text-white">HarborProof</p>
-            <p class="mt-1 text-sm font-semibold text-ocean-200">프로젝트 협업 플랫폼</p>
-            <p class="mt-2 text-sm text-slate-300 [word-break:keep-all]">같은 프로젝트 · 같은 최신 자료 · 권한에 맞춘 공유</p>
-          </div>
-          <div class="flex flex-col items-center gap-1 py-3 text-sm font-semibold text-slate-500 dark:text-slate-400" aria-hidden="true">
-            <i data-lucide="arrow-down" class="w-5 h-5 text-slate-400"></i>
-            <span>제출</span>
-          </div>
-          <div data-destination="class" class="mx-auto max-w-md rounded-2xl border-2 border-dashed border-ocean-700/40 dark:border-ocean-300/40 p-6 text-center">
-            <i data-lucide="flag" class="mx-auto w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <p class="mt-3 font-bold text-slate-900 dark:text-white">선급 제출</p>
-            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">완성된 E26 · E27 문서를 선급에 제출해 마무리합니다</p>
-          </div>
+          <svg data-view="desktop" viewBox="0 30 1320 660" class="hidden lg:block w-full" aria-hidden="true" focusable="false">
+          <defs>
+          <pattern id="hp-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="fill-slate-200 dark:fill-slate-800"/></pattern>
+          <marker id="hp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-ocean-600 dark:fill-ocean-300"/></marker>
+          <marker id="hp-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fill-signal-600 dark:fill-signal-300"/></marker>
+          <marker id="hp-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="fill-ocean-500 dark:fill-ocean-200"/></marker>
+          </defs>
+          <rect y="30" width="1320" height="660" rx="24" fill="url(#hp-dots)"/>
+          <text x="127" y="76" text-anchor="middle" class="fill-ocean-700 dark:fill-ocean-300" font-size="14" font-weight="700" letter-spacing="2">함께 쓰는 참여자</text>
+          <text x="1125" y="76" text-anchor="middle" class="fill-ocean-700 dark:fill-ocean-300" font-size="14" font-weight="700" letter-spacing="2">이어지는 곳</text>
+          <rect x="334" y="56" width="132" height="32" rx="8" class="fill-ocean-50 dark:fill-ocean-950 stroke-ocean-200 dark:stroke-ocean-800" stroke-width="1.5"/>
+          <text x="400" y="77" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100" font-size="14" font-weight="700">참여 · 연결</text>
+          <rect x="534" y="56" width="132" height="32" rx="8" class="fill-ocean-100 dark:fill-ocean-900 stroke-ocean-400 dark:stroke-ocean-600" stroke-width="1.5"/>
+          <text x="600" y="77" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100" font-size="14" font-weight="700">협업 · 관리</text>
+          <rect x="734" y="56" width="132" height="32" rx="8" class="fill-ocean-700 dark:fill-ocean-800 stroke-ocean-900 dark:stroke-ocean-200" stroke-width="1.5"/>
+          <text x="800" y="77" text-anchor="middle" class="fill-white" font-size="14" font-weight="700">핵심 문서</text>
+          <polygon data-layer="outer" points="880.0,400.0 740.0,157.5 460.0,157.5 320.0,400.0 460.0,642.5 740.0,642.5" class="fill-ocean-50 dark:fill-ocean-950 stroke-ocean-200 dark:stroke-ocean-800" stroke-width="2"/>
+          <polygon data-layer="middle" points="800.0,400.0 700.0,226.8 500.0,226.8 400.0,400.0 500.0,573.2 700.0,573.2" class="fill-ocean-100 dark:fill-ocean-900 stroke-ocean-400 dark:stroke-ocean-600" stroke-width="2"/>
+          <polygon data-layer="core" points="722.0,400.0 661.0,294.3 539.0,294.3 478.0,400.0 539.0,505.7 661.0,505.7" class="fill-ocean-700 dark:fill-ocean-800 stroke-ocean-900 dark:stroke-ocean-200" stroke-width="2.5"/>
+          <text transform="translate(420.0,296.1) rotate(-60)" text-anchor="middle" dominant-baseline="middle" class="fill-ocean-700 dark:fill-ocean-300" font-size="14" font-weight="700" letter-spacing="1">참여자 접점</text>
+          <text transform="translate(420.0,503.9) rotate(60)" text-anchor="middle" dominant-baseline="middle" class="fill-ocean-700 dark:fill-ocean-300" font-size="14" font-weight="700" letter-spacing="1">웹 작업 공간</text>
+          <text transform="translate(780.0,296.1) rotate(60)" text-anchor="middle" dominant-baseline="middle" class="fill-ocean-700 dark:fill-ocean-300" font-size="14" font-weight="700" letter-spacing="1">제출 · 연동</text>
+          <text transform="translate(780.0,503.9) rotate(-60)" text-anchor="middle" dominant-baseline="middle" class="fill-ocean-700 dark:fill-ocean-300" font-size="14" font-weight="700" letter-spacing="1">외부 연결</text>
+          <text transform="translate(479.2,330.3) rotate(-60)" text-anchor="middle" dominant-baseline="middle" class="fill-ocean-800 dark:fill-slate-300" font-size="14" font-weight="700" letter-spacing="1">프로젝트 · 권한</text>
+          <text transform="translate(479.2,469.7) rotate(60)" text-anchor="middle" dominant-baseline="middle" class="fill-ocean-800 dark:fill-slate-300" font-size="14" font-weight="700" letter-spacing="1">자료 · 증빙</text>
+          <text transform="translate(720.8,330.3) rotate(60)" text-anchor="middle" dominant-baseline="middle" class="fill-ocean-800 dark:fill-slate-300" font-size="14" font-weight="700" letter-spacing="1">변경 이력</text>
+          <text transform="translate(720.8,469.7) rotate(-60)" text-anchor="middle" dominant-baseline="middle" class="fill-ocean-800 dark:fill-slate-300" font-size="14" font-weight="700" letter-spacing="1">검토 · 확정</text>
+          <text x="600" y="378" text-anchor="middle" class="fill-white font-display" font-size="28" font-weight="700">HarborProof</text>
+          <text x="600" y="406" text-anchor="middle" class="fill-ocean-100 dark:fill-ocean-200" font-size="15" font-weight="700">E26 / E27 대응 문서</text>
+          <text x="600" y="440" text-anchor="middle" class="fill-ocean-100 dark:fill-slate-300" font-size="13">모든 자료가 여기로 모입니다</text>
+          <line x1="334" y1="400" x2="388" y2="400" class="stroke-ocean-500 dark:stroke-ocean-200" stroke-width="3" marker-end="url(#hp-i)"/>
+          <line x1="414" y1="400" x2="466" y2="400" class="stroke-ocean-500 dark:stroke-ocean-200" stroke-width="3" marker-end="url(#hp-i)"/>
+          <line x1="866" y1="400" x2="812" y2="400" class="stroke-ocean-500 dark:stroke-ocean-200" stroke-width="3" marker-end="url(#hp-i)"/>
+          <line x1="786" y1="400" x2="734" y2="400" class="stroke-ocean-500 dark:stroke-ocean-200" stroke-width="3" marker-end="url(#hp-i)"/>
+          <rect x="20" y="136" width="214" height="108" rx="16" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-600"/>
+          <text x="127" y="184" text-anchor="middle" class="fill-slate-900 dark:fill-white" font-size="18" font-weight="700">기자재 제조사</text>
+          <text x="127" y="212" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="14">E27 제품 문서를 올리고 관리</text>
+          <line x1="240" y1="190" x2="434.2" y2="190" class="stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2" marker-start="url(#hp-a)" marker-end="url(#hp-a)"/>
+          <circle cx="441.2" cy="190" r="6" class="fill-white dark:fill-slate-900 stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2"/>
+          <text x="340.6" y="179" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="14">E27 문서</text>
+          <rect x="20" y="346" width="214" height="108" rx="16" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-600"/>
+          <text x="127" y="394" text-anchor="middle" class="fill-slate-900 dark:fill-white" font-size="18" font-weight="700">조선소</text>
+          <text x="127" y="422" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="14">E26 제출 문서 패키지 완성</text>
+          <line x1="240" y1="400" x2="313.0" y2="400" class="stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2" marker-start="url(#hp-a)" marker-end="url(#hp-a)"/>
+          <circle cx="320.0" cy="400" r="6" class="fill-white dark:fill-slate-900 stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2"/>
+          <text x="280.0" y="389" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="14">시스템 구성</text>
+          <rect x="20" y="556" width="214" height="108" rx="16" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-600"/>
+          <text x="127" y="604" text-anchor="middle" class="fill-slate-900 dark:fill-white" font-size="18" font-weight="700">조사 · 검증 업체</text>
+          <text x="127" y="632" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="14">현장 조사와 증빙을 기록</text>
+          <line x1="240" y1="610" x2="434.2" y2="610" class="stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2" marker-start="url(#hp-a)" marker-end="url(#hp-a)"/>
+          <circle cx="441.2" cy="610" r="6" class="fill-white dark:fill-slate-900 stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2"/>
+          <text x="340.6" y="599" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="14">조사 · 증빙</text>
+          <rect x="940" y="136" width="230" height="108" rx="16" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-600"/>
+          <text x="1055" y="184" text-anchor="middle" class="fill-slate-900 dark:fill-white" font-size="18" font-weight="700">사내 시스템</text>
+          <text x="1055" y="212" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="14">사내 계정 · 시스템 연동</text>
+          <line x1="765.8" y1="190" x2="933" y2="190" class="stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2" marker-start="url(#hp-a)" marker-end="url(#hp-a)"/>
+          <circle cx="758.8" cy="190" r="6" class="fill-white dark:fill-slate-900 stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2"/>
+          <text x="845.9" y="179" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="14">SSO · API</text>
+          <line x1="1172" y1="190" x2="1196" y2="190" class="stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <rect x="1198" y="169" width="112" height="42" rx="21" class="fill-none stroke-slate-400 dark:stroke-slate-500" stroke-dasharray="3 4"/>
+          <text x="1254" y="195" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300" font-size="14" font-weight="700">ERP · 그룹웨어</text>
+          <rect x="940" y="346" width="230" height="108" rx="16" class="fill-white dark:fill-slate-900 stroke-signal-600 dark:stroke-signal-300" stroke-width="2" stroke-dasharray="7 6"/>
+          <text x="1055" y="394" text-anchor="middle" class="fill-slate-900 dark:fill-white" font-size="20" font-weight="800">선급 제출</text>
+          <text x="1055" y="422" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="14">완성된 E26 · E27 문서로 마무리</text>
+          <line x1="887.0" y1="400" x2="933" y2="400" class="stroke-signal-600 dark:stroke-signal-300" stroke-width="2" marker-end="url(#hp-s)"/>
+          <circle cx="880.0" cy="400" r="6" class="fill-white dark:fill-slate-900 stroke-signal-600 dark:stroke-signal-300" stroke-width="2"/>
+          <text x="906.5" y="389" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="14">제출</text>
+          <line x1="1172" y1="400" x2="1196" y2="400" class="stroke-signal-600 dark:stroke-signal-300" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <rect x="1198" y="379" width="112" height="42" rx="21" class="fill-signal-400 dark:fill-signal-300"/>
+          <text x="1254" y="405" text-anchor="middle" class="fill-slate-950" font-size="14" font-weight="700">선급</text>
+          <rect x="940" y="556" width="230" height="108" rx="16" class="fill-white dark:fill-slate-900 stroke-slate-300 dark:stroke-slate-600"/>
+          <text x="1055" y="604" text-anchor="middle" class="fill-slate-900 dark:fill-white" font-size="18" font-weight="700">전문 서비스</text>
+          <text x="1055" y="632" text-anchor="middle" class="fill-slate-600 dark:fill-slate-400" font-size="14">진단 · 이관 · 검토 지원</text>
+          <line x1="765.8" y1="610" x2="933" y2="610" class="stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2" marker-start="url(#hp-a)" marker-end="url(#hp-a)"/>
+          <circle cx="758.8" cy="610" r="6" class="fill-white dark:fill-slate-900 stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2"/>
+          <text x="845.9" y="599" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400" font-size="14">지원 요청</text>
+          <line x1="1172" y1="610" x2="1196" y2="610" class="stroke-ocean-600 dark:stroke-ocean-300" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <rect x="1198" y="589" width="112" height="42" rx="21" class="fill-none stroke-slate-400 dark:stroke-slate-500" stroke-dasharray="3 4"/>
+          <text x="1254" y="615" text-anchor="middle" class="fill-slate-700 dark:fill-slate-300" font-size="14" font-weight="700">협력 업체</text>
+          </svg><!-- /desktop -->
+          <div data-view="mobile" class="lg:hidden" aria-hidden="true">
+            <div class="flex flex-wrap justify-center gap-1.5"><span class="rounded-md border px-2 py-1 text-xs font-bold border-ocean-200 bg-ocean-50 text-slate-800 dark:border-ocean-800 dark:bg-ocean-950 dark:text-slate-100">참여 · 연결</span><span class="rounded-md border px-2 py-1 text-xs font-bold border-ocean-400 bg-ocean-100 text-slate-800 dark:border-ocean-600 dark:bg-ocean-900 dark:text-slate-100">협업 · 관리</span><span class="rounded-md border px-2 py-1 text-xs font-bold border-ocean-900 bg-ocean-700 text-white dark:border-ocean-200 dark:bg-ocean-800">핵심 문서</span></div>
+            <p class="mt-6 text-center text-xs font-bold tracking-widest text-ocean-700 dark:text-ocean-300">함께 쓰는 참여자</p>
+            <div class="mt-3 grid grid-cols-3 gap-2">
+              <div class="rounded-xl border border-slate-300 dark:border-slate-600 px-1.5 py-3 text-center">
+                <p class="text-sm font-bold text-slate-900 dark:text-white [word-break:keep-all]">기자재 제조사</p>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">E27 문서</p>
+              </div>
+              <div class="rounded-xl border border-slate-300 dark:border-slate-600 px-1.5 py-3 text-center">
+                <p class="text-sm font-bold text-slate-900 dark:text-white [word-break:keep-all]">조선소</p>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">시스템 구성</p>
+              </div>
+              <div class="rounded-xl border border-slate-300 dark:border-slate-600 px-1.5 py-3 text-center">
+                <p class="text-sm font-bold text-slate-900 dark:text-white [word-break:keep-all]">조사 · 검증 업체</p>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">조사 · 증빙</p>
+              </div>
+            </div>
+            <div class="relative h-16">
+              <span class="absolute left-[16.66%] top-0 h-4 border-l-2 border-dashed border-ocean-600 dark:border-ocean-300"></span>
+              <span class="absolute left-1/2 top-0 h-4 border-l-2 border-dashed border-ocean-600 dark:border-ocean-300"></span>
+              <span class="absolute left-[83.33%] top-0 h-4 border-l-2 border-dashed border-ocean-600 dark:border-ocean-300"></span>
+              <span class="absolute left-[16.66%] right-[16.66%] top-4 border-t-2 border-dashed border-ocean-600 dark:border-ocean-300"></span>
+              <span class="absolute left-1/2 top-4 bottom-0 border-l-2 border-dashed border-ocean-600 dark:border-ocean-300"></span>
+              <span class="absolute left-1/2 top-7 -translate-x-1/2 rounded-full bg-white dark:bg-slate-900 p-0.5"><i data-lucide="arrow-up-down" class="w-4 h-4 text-ocean-600 dark:text-ocean-300"></i></span>
+            </div>
+            <div data-layer="outer" class="[clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)] mx-auto aspect-[1.155/1] w-full max-w-md bg-ocean-200 dark:bg-ocean-800 p-[2px]">
+              <div class="[clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)] relative flex h-full w-full items-center justify-center bg-ocean-50 dark:bg-ocean-950">
+                <div data-layer="middle" class="[clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)] aspect-[1.155/1] w-[72%] bg-ocean-400 dark:bg-ocean-600 p-[2px]">
+                  <div class="[clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)] flex h-full w-full items-center justify-center bg-ocean-100 dark:bg-ocean-900">
+                    <div data-layer="core" class="[clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)] flex aspect-[1.155/1] w-[62%] flex-col items-center justify-center bg-ocean-700 dark:bg-ocean-800 text-center">
+                      <p class="font-display text-lg font-bold text-white">HarborProof</p>
+                      <p class="mt-0.5 text-[11px] font-bold text-ocean-100 dark:text-ocean-200">E26 / E27 대응 문서</p>
+                    </div>
+                  </div>
+                </div>
+                <i data-lucide="arrow-right" class="absolute left-[8%] w-5 h-5 text-ocean-500 dark:text-ocean-200"></i>
+                <i data-lucide="arrow-left" class="absolute right-[8%] w-5 h-5 text-ocean-500 dark:text-ocean-200"></i>
+              </div>
+            </div>
+            <div class="flex flex-col items-center py-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span class="h-5 border-l-2 border-dashed border-signal-600 dark:border-signal-300"></span>
+              <span class="py-1">제출</span>
+              <span class="h-5 border-l-2 border-dashed border-signal-600 dark:border-signal-300"></span>
+            </div>
+            <div class="rounded-2xl border-2 border-dashed border-signal-600 dark:border-signal-300 p-4 text-center">
+              <p class="font-bold text-slate-900 dark:text-white">선급 제출</p>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 [word-break:keep-all]">완성된 E26 · E27 문서로 마무리</p>
+              <span class="mt-3 inline-block rounded-full bg-signal-400 dark:bg-signal-300 px-3 py-1 text-xs font-bold text-slate-950">→ 선급</span>
+            </div>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <div class="rounded-xl border border-slate-300 dark:border-slate-600 p-3 text-center">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">사내 시스템</p>
+                <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">SSO · API</p>
+                <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">→ ERP · 그룹웨어</p>
+              </div>
+              <div class="rounded-xl border border-slate-300 dark:border-slate-600 p-3 text-center">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">전문 서비스</p>
+                <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">지원 요청</p>
+                <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">→ 협력 업체</p>
+              </div>
+            </div>
+          </div><!-- /mobile -->
         </div><!-- /diagram -->
       </div>
     </section>
