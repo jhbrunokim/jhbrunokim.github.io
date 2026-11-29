@@ -385,3 +385,43 @@
     transition: none;
   }
 }
+
+/* HarborProof product page illustration: the progress ring and bar fill to
+   72%, hold, drain, and repeat. --hp-progress is a registered integer so it
+   can animate and feed both the gradient angle and the counter. Without
+   @property support it simply shows 72%. */
+@property --hp-progress {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 72;
+}
+.hp-progress {
+  animation: hp-progress 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  counter-reset: hp-progress var(--hp-progress);
+}
+@keyframes hp-progress {
+  0% { --hp-progress: 0; }
+  40% { --hp-progress: 72; }
+  85% { --hp-progress: 72; }
+  100% { --hp-progress: 0; }
+}
+.hp-ring {
+  --hp-fill: theme('colors.ocean.600');
+  --hp-track: theme('colors.slate.200');
+  background: conic-gradient(var(--hp-fill) calc(var(--hp-progress) * 1%), var(--hp-track) 0);
+}
+.dark .hp-ring {
+  --hp-fill: theme('colors.ocean.300');
+  --hp-track: theme('colors.slate.700');
+}
+.hp-ring-label::after {
+  content: counter(hp-progress) '%';
+}
+.hp-bar {
+  width: calc(var(--hp-progress) * 1%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-progress {
+    animation: none;
+  }
+}

@@ -144,16 +144,51 @@
             </a>
           </div>
         </div>
-        <div data-skeleton="hero" aria-hidden="true" class="grid aspect-[640/420] w-full grid-cols-[1fr_3fr] gap-3 sm:gap-6 rounded-2xl bg-ocean-700 p-[5%]">
-          <div class="rounded-lg bg-white/[.08] animate-pulse motion-reduce:animate-none"></div>
-          <div class="grid grid-rows-[2fr_5fr] gap-3 sm:gap-6">
-            <div class="rounded-lg bg-white/10 animate-pulse motion-reduce:animate-none [animation-delay:150ms]"></div>
-            <div class="grid grid-cols-2 gap-3 sm:gap-4">
-              <div class="rounded-lg bg-white/[.08] animate-pulse motion-reduce:animate-none [animation-delay:300ms]"></div>
-              <div class="rounded-lg bg-white/[.08] animate-pulse motion-reduce:animate-none [animation-delay:450ms]"></div>
+        <figure data-illustration="hero" class="w-full">
+          <div aria-hidden="true" class="overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-2xl shadow-black/40 lg:origin-right lg:[transform:perspective(1400px)_rotateY(-8deg)_rotateX(3deg)]">
+            <div data-window-bar class="flex h-8 items-center gap-1.5 bg-slate-200 dark:bg-slate-700 px-3"><span class="h-2.5 w-2.5 rounded-full bg-red-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span><span class="ml-3 h-3 w-1/2 max-w-[14rem] rounded-full bg-white dark:bg-slate-800"></span></div>
+            <div class="grid grid-cols-[3rem_1fr]">
+              <div class="flex flex-col items-center gap-3.5 bg-ocean-700 pt-4"><span class="h-5 w-5 rounded-md bg-white/70"></span><span class="h-5 w-5 rounded-md bg-white/20"></span><span class="h-5 w-5 rounded-md bg-white/20"></span><span class="h-5 w-5 rounded-md bg-white/20"></span><span class="h-5 w-5 rounded-md bg-white/20"></span></div>
+              <div class="grid grid-cols-1 content-start gap-3 bg-slate-50 dark:bg-slate-900 p-4 sm:grid-cols-[1.3fr_1fr]">
+                <div class="flex items-center gap-2 sm:col-span-2">
+                  <span class="h-3.5 w-28 rounded-full bg-slate-800 dark:bg-slate-200"></span>
+                  <span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-ocean-100 text-ocean-800 dark:bg-ocean-900 dark:text-ocean-200">E26</span><span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-ocean-100 text-ocean-800 dark:bg-ocean-900 dark:text-ocean-200">E27</span>
+                  <span class="ml-auto flex"><span class="-ml-1.5 h-6 w-6 rounded-full ring-2 ring-slate-50 dark:ring-slate-900 bg-pink-300"></span><span class="-ml-1.5 h-6 w-6 rounded-full ring-2 ring-slate-50 dark:ring-slate-900 bg-sky-300"></span><span class="-ml-1.5 h-6 w-6 rounded-full ring-2 ring-slate-50 dark:ring-slate-900 bg-amber-300"></span><span class="-ml-1.5 h-6 w-6 rounded-full ring-2 ring-slate-50 dark:ring-slate-900 bg-emerald-300"></span></span>
+                </div>
+                <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1">
+                  <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-700 py-2 last:border-b-0">
+                    <i data-lucide="file-text" class="w-4 h-4 shrink-0 text-ocean-400"></i>
+                    <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600 flex-1" style="max-width:70%"></span>
+                    <span class="ml-auto rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">완료</span>
+                  </div>
+                  <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-700 py-2 last:border-b-0">
+                    <i data-lucide="file-text" class="w-4 h-4 shrink-0 text-ocean-400"></i>
+                    <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600 flex-1" style="max-width:55%"></span>
+                    <span class="ml-auto rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">완료</span>
+                  </div>
+                  <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-700 py-2 last:border-b-0">
+                    <i data-lucide="file-text" class="w-4 h-4 shrink-0 text-ocean-400"></i>
+                    <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600 flex-1" style="max-width:62%"></span>
+                    <span class="ml-auto rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">검토 중</span>
+                  </div>
+                  <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-700 py-2 last:border-b-0">
+                    <i data-lucide="file-text" class="w-4 h-4 shrink-0 text-ocean-400"></i>
+                    <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600 flex-1" style="max-width:48%"></span>
+                    <span class="ml-auto rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-ocean-100 text-ocean-800 dark:bg-ocean-900 dark:text-ocean-200">요청</span>
+                  </div>
+                </div>
+                <div class="hp-progress flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4">
+                  <div class="hp-ring grid h-20 w-20 place-items-center rounded-full">
+                    <span class="hp-ring-label grid h-[3.75rem] w-[3.75rem] place-items-center rounded-full bg-white dark:bg-slate-800 text-base font-bold text-slate-900 dark:text-white"></span>
+                  </div>
+                  <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600 w-3/5"></span>
+                  <span class="block h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><span class="hp-bar block h-full rounded-full bg-ocean-600 dark:bg-ocean-300"></span></span>
+                </div>
+              </div>
             </div>
           </div>
-        </div><!-- /skeleton -->
+          <figcaption class="mt-3 text-xs text-ocean-200/80">화면을 단순화한 그림입니다.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -380,14 +415,49 @@
             </div>
           </dl>
         </div>
-        <div data-skeleton="list" aria-hidden="true" class="flex aspect-[640/400] w-full flex-col gap-2 sm:gap-4 rounded-2xl bg-slate-200 dark:bg-slate-800 px-[5%] py-[6%]">
-          <div class="flex-[36_1_0] rounded-md bg-slate-300 dark:bg-slate-600 animate-pulse motion-reduce:animate-none"></div>
-          <div class="flex-[28_1_0] rounded-md bg-slate-400/60 dark:bg-slate-700 animate-pulse motion-reduce:animate-none [animation-delay:100ms]"></div>
-          <div class="flex-[28_1_0] rounded-md bg-slate-400/60 dark:bg-slate-700 animate-pulse motion-reduce:animate-none [animation-delay:200ms]"></div>
-          <div class="flex-[28_1_0] rounded-md bg-slate-400/60 dark:bg-slate-700 animate-pulse motion-reduce:animate-none [animation-delay:300ms]"></div>
-          <div class="flex-[28_1_0] rounded-md bg-slate-400/60 dark:bg-slate-700 animate-pulse motion-reduce:animate-none [animation-delay:400ms]"></div>
-          <div class="flex-[28_1_0] rounded-md bg-slate-400/60 dark:bg-slate-700 animate-pulse motion-reduce:animate-none [animation-delay:500ms]"></div>
-        </div><!-- /skeleton -->
+        <figure data-illustration="list" class="w-full">
+          <div aria-hidden="true" class="overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-xl shadow-slate-900/10 dark:shadow-black/30 ring-1 ring-slate-200 dark:ring-slate-700 [mask-image:linear-gradient(#000_65%,transparent)]">
+            <div data-window-bar class="flex h-8 items-center gap-1.5 bg-slate-200 dark:bg-slate-700 px-3"><span class="h-2.5 w-2.5 rounded-full bg-red-400"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span><span class="ml-3 h-3 w-1/2 max-w-[14rem] rounded-full bg-white dark:bg-slate-800"></span></div>
+            <div class="space-y-2.5 bg-slate-50 dark:bg-slate-900 p-4">
+              <div class="flex items-center gap-2">
+                <span class="h-3.5 w-24 rounded-full bg-slate-800 dark:bg-slate-200"></span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">8 / 11</span>
+                <span class="ml-auto flex"><span class="-ml-1.5 h-6 w-6 rounded-full ring-2 ring-slate-50 dark:ring-slate-900 bg-sky-300"></span><span class="-ml-1.5 h-6 w-6 rounded-full ring-2 ring-slate-50 dark:ring-slate-900 bg-amber-300"></span></span>
+              </div>
+              <div class="grid grid-cols-[1.25rem_1fr_auto_1.5rem] items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5">
+                <span class="grid h-[18px] w-[18px] place-items-center rounded-md bg-ocean-600 dark:bg-ocean-400"><i data-lucide="check" class="w-3 h-3 text-white dark:text-slate-900"></i></span>
+                <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600" style="max-width:80%"></span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">완료</span>
+                <span class="h-6 w-6 rounded-full bg-sky-300"></span>
+              </div>
+              <div class="grid grid-cols-[1.25rem_1fr_auto_1.5rem] items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5">
+                <span class="grid h-[18px] w-[18px] place-items-center rounded-md bg-ocean-600 dark:bg-ocean-400"><i data-lucide="check" class="w-3 h-3 text-white dark:text-slate-900"></i></span>
+                <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600" style="max-width:66%"></span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">완료</span>
+                <span class="h-6 w-6 rounded-full bg-pink-300"></span>
+              </div>
+              <div class="grid grid-cols-[1.25rem_1fr_auto_1.5rem] items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5">
+                <span class="h-[18px] w-[18px] rounded-md border-2 border-slate-300 dark:border-slate-600"></span>
+                <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600" style="max-width:74%"></span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">검토 중</span>
+                <span class="h-6 w-6 rounded-full bg-amber-300"></span>
+              </div>
+              <div class="grid grid-cols-[1.25rem_1fr_auto_1.5rem] items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5">
+                <span class="h-[18px] w-[18px] rounded-md border-2 border-slate-300 dark:border-slate-600"></span>
+                <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600" style="max-width:58%"></span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-ocean-100 text-ocean-800 dark:bg-ocean-900 dark:text-ocean-200">요청</span>
+                <span class="h-6 w-6 rounded-full bg-emerald-300"></span>
+              </div>
+              <div class="grid grid-cols-[1.25rem_1fr_auto_1.5rem] items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5">
+                <span class="h-[18px] w-[18px] rounded-md border-2 border-slate-300 dark:border-slate-600"></span>
+                <span class="h-2 rounded-full bg-slate-200 dark:bg-slate-600" style="max-width:70%"></span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap bg-ocean-100 text-ocean-800 dark:bg-ocean-900 dark:text-ocean-200">요청</span>
+                <span class="h-6 w-6 rounded-full bg-sky-300"></span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-xs text-slate-500 dark:text-slate-400">화면을 단순화한 그림입니다.</figcaption>
+        </figure>
       </div>
     </section>
 
