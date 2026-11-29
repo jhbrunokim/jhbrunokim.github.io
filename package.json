@@ -11,7 +11,8 @@
     "check:csp": "node scripts/csp-hashes.mjs --check",
     "csp:update": "node scripts/csp-hashes.mjs --write",
     "build:pages": "node scripts/build-pages.mjs",
-    "build:sitemap": "node scripts/build-sitemap.mjs"
+    "build:sitemap": "node scripts/build-sitemap.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/"
   },
   "keywords": [
     "maritime",
