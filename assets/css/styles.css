@@ -185,28 +185,7 @@
   margin: 1.5rem 0;
 }
 
-/* 아티클 시각 요소 (마크다운 안의 HTML 블록 · scripts/lib/diagrams.mjs 의 SVG) */
-.prose .stage-figure {
-  margin: 2rem 0 2.5rem;
-  padding: 1.25rem 1.25rem 0.75rem;
-  border: 1px solid #e2e9f0; /* ink-100 */
-  border-radius: 1rem;
-  background: linear-gradient(180deg, #ffffff, #f8fafc);
-}
-.prose .stage-figure svg { display: block; }
-.prose .stage-figure .stage-title {
-  margin: 0 0 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #707c87; /* ink-500 */
-}
-/* 가로형은 넓은 화면, 세로형은 좁은 화면에서만 */
-.prose .stage-figure .stage-v { display: none; max-width: 22rem; margin: 0 auto; }
-@media (max-width: 639px) {
-  .prose .stage-figure .stage-h { display: none; }
-  .prose .stage-figure .stage-v { display: block; }
-}
+/* 아티클 시각 요소 (마크다운 안의 HTML 블록). 손그림 도식은 파일 끝의 .article-diagram */
 /* 카드 · 타일 · 연쇄도 안의 글은 단어 중간에서도 줄바꿈 (본문의 keep-all 이 좁은 칸에서 넘침을 만듦) */
 .prose .fact-tiles, .prose ol.chain, .prose .compare, .prose .role-grid, .prose ol.decisions, .prose .series-nav, .prose .takeaways {
   word-break: normal;
@@ -541,8 +520,9 @@
   .prose { color: #1f2937; }
   .prose .faq details > *:not(summary) { display: block; }
   .prose .faq summary::after { display: none; }
-  .prose .stage-figure .stage-h { display: block; }
-  .prose .stage-figure .stage-v { display: none; }
+  .article-diagram--responsive .article-diagram__wide { display: block !important; }
+  .article-diagram--responsive .article-diagram__narrow { display: none !important; }
+  .article-diagram { break-inside: avoid; }
   .prose .takeaways, .prose .callout, .prose .scene, .prose .compare > div, .prose .fact-tiles > div,
   .prose ol.decisions > li, .prose ol.chain > li, .prose ul.signals li, .prose .role-grid > div, .prose .faq details {
     break-inside: avoid;
@@ -775,5 +755,31 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-rotate__img {
     transition: none;
+  }
+}
+
+/* 아티클 손그림 도식 (```mermaid → resource/diagrams/*.svg, scripts/lib/mermaid.mjs).
+   가로형 그림은 휴대폰에서 세로형 한 벌로 바뀝니다. */
+.article-diagram {
+  margin: 2.25rem 0;
+}
+.article-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.article-diagram__narrow {
+  display: none;
+}
+@media (max-width: 639px) {
+  .article-diagram--responsive .article-diagram__wide {
+    display: none;
+  }
+  .article-diagram--responsive .article-diagram__narrow {
+    display: block;
+  }
+  .article-diagram__narrow svg {
+    max-width: 22rem;
   }
 }

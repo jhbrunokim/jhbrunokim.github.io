@@ -214,13 +214,13 @@ node scripts/fetch-fonts.mjs   # Google Fonts 에서 woff2 + unicode-range 서�
 
 ### 새 아티클 추가
 
-1. `articles/<slug>.md` (한국어 원문) 과 번역본 `articles/<slug>.en.md` · `.zh.md` · `.ja.md` 작성. 첫 줄의 `# 제목` 은 히어로가 대신 보여 주므로 본문에서는 빠집니다
-2. `articles/index.json`에 메타(`slug`, `title`, `date`, `description`, `category`, `author`; 각 4개 언어) 추가
+1. `articles/<slug>.md` (한국어 원문) 과 번역본 `articles/<slug>.en.md` · `.zh.md` · `.ja.md` 작성. 첫 줄의 `# 제목` 은 히어로가 대신 보여 주므로 본문에서는 빠집니다. 번역본이 아직 없어도 됩니다: 빌드가 있는 언어만 페이지로 만들고 `published.json` 의 `langs` 에 적어 두므로, 영문 · 중문 · 일문 목록에서는 한국어 원문으로 링크됩니다 (번역이 생기면 자동으로 바뀜)
+2. `articles/index.json`에 메타(`slug`, `title`, `date`, `description`, `category`, `author`; 각 4개 언어. 번역 전이면 `ko` 만 적어도 됨) 추가
 3. `date` 에 발행일을 적습니다. **오늘(한국 시간) 이후 날짜면 예약 발행**입니다. 빌드는 발행일이 지난 글만 페이지 · 목록(`articles/published.json`) · sitemap 에 넣고, 배포 워크플로가 매주 월요일 09:00 KST 에 자동으로 다시 빌드하므로 그 주에 글이 나갑니다 (즉시 내보내려면 Actions 에서 수동 실행). 마크다운 원문과 `index.json` 은 사이트에 올라가지 않습니다
 4. `npm run build` 로 `articles/<slug>.html` (ko) 과 `en/articles/<slug>.html` 등이 만들어지는지 확인. 예약된 글까지 미리 보려면 `ARTICLES_AS_OF=2099-12-31 npm run build`
 
-아티클 본문에 쓸 수 있는 시각 요소 (`assets/css/styles.css` 의 `.prose` 아래, SVG 는 `scripts/lib/diagrams.mjs`):
-- `[[stage-diagram N]]` — 신조선 다섯 단계 흐름도. N 은 강조할 단계(1~5), 0 은 전체. 페이지 언어로 라벨이 바뀝니다
+아티클 본문에 쓸 수 있는 시각 요소 (`assets/css/styles.css` 의 `.prose` 아래):
+- ` ```mermaid ` 블록 — 손그림 도식 (Mermaid `look: handDrawn`, 글씨체 Gaegu). 블록을 쓰거나 고친 뒤 `npm run render:diagrams` 로 `resource/diagrams/*.svg` 를 만들어 함께 커밋합니다 (Chromium 을 받으므로 개발자 컴퓨터에서만). 빌드는 그 SVG 를 본문에 끼워 넣고, 없으면 실패하며 명령을 알려 줍니다. `flowchart LR` 은 휴대폰용 세로형이 자동으로 한 벌 더 생깁니다. 다섯 단계 흐름도는 각 편에 같은 블록을 씁니다 (`class SN now` 로 현재 단계 강조)
 - `<aside class="callout callout-fail"><span class="callout-label">흔한 실패</span>` … `</aside>` — 강조 상자. `callout-role`(회사 역할), 기본 `callout`(파랑). 안의 본문은 빈 줄로 감싸면 마크다운으로 렌더됩니다
 - `<ol class="decisions"><li><strong>제목</strong> 본문</li>…</ol>` — 번호 카드 목록
 - `<nav class="series-nav"><a href="articles/….html"><span>다음 글 · 2/5</span>제목</a></nav>` — 시리즈 이전 · 다음 글

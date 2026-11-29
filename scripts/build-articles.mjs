@@ -14,7 +14,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:f
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LANGS, LOCALE, OG_LOCALE, ROOT, SITE, TRANSLATIONS, escapeHtml, loadArticles, localizeHref, prefix } from './lib/site.mjs';
-import { applyDiagrams } from './lib/diagrams.mjs';
+import { diagramHtml } from './lib/mermaid.mjs';
+
+// ```mermaid 블록 → 미리 그려 둔 손그림 SVG (scripts/lib/mermaid.mjs)
+marked.use({ renderer: { code: ({ text, lang }) => (lang === 'mermaid' ? diagramHtml(text) : false) } });
 
 const ARTICLES_DIR = join(ROOT, 'articles');
 const TEMPLATE = readFileSync(join(ROOT, 'templates', 'article.html'), 'utf8');
@@ -59,6 +62,9 @@ for (const lang of LANGS) {
 }
 
 let count = 0;
+// 목록(published.json)에 넣을 항목. 번역본이 있는 언어(langs)를 함께 적어 두면
+// assets/js/articles.js 가 없는 언어에서는 한국어 원문으로 링크합니다.
+const listed = [];
 
 for (const meta of INDEX) {
   const available = LANGS.filter((lang) => markdownFor(meta.slug, lang) !== null);
@@ -66,6 +72,7 @@ for (const meta of INDEX) {
     console.warn(`skip ${meta.slug}: articles/${meta.slug}.md (ko) missing`);
     continue;
   }
+  listed.push({ ...meta, langs: available });
 
   const alternates = available
     .map((l) => `    <link rel="alternate" hreflang="${l}" href="${SITE}/${pagePath(meta.slug, l)}" />`)
@@ -121,8 +128,8 @@ for (const meta of INDEX) {
       authorLine: author
         ? `          <p class="mt-4 text-sm text-slate-300"><span data-i18n="articlesUi.by">${escapeHtml(ui(lang, 'articlesUi', 'by', 'By'))}</span> ${escapeHtml(author)}</p>`
         : '',
-      // 본문 안의 [[stage-diagram N]] 은 인라인 SVG 도해로 바뀝니다 (scripts/lib/diagrams.mjs)
-      content: applyDiagrams(marked.parse(stripLeadingH1(markdownFor(meta.slug, lang))), lang),
+      // 본문 안의 ```mermaid 블록은 미리 그려 둔 손그림 SVG 로 바뀝니다 (scripts/lib/mermaid.mjs)
+      content: marked.parse(stripLeadingH1(markdownFor(meta.slug, lang))),
       ctaTitle: ui(lang, 'articleCta', 'title', ''),
       ctaDesc: ui(lang, 'articleCta', 'desc', ''),
       ctaButton: ui(lang, 'articleCta', 'button', ''),
@@ -142,6 +149,6 @@ for (const meta of INDEX) {
 }
 
 // 목록 · 미리보기(assets/js/articles.js)가 읽는 발행 목록. 예약된 글은 들어가지 않습니다.
-writeFileSync(join(ARTICLES_DIR, 'published.json'), JSON.stringify(INDEX, null, 2) + '\n');
+writeFileSync(join(ARTICLES_DIR, 'published.json'), JSON.stringify(listed, null, 2) + '\n');
 console.log(`Built ${count} article page(s) for ${INDEX.length} published article(s) as of ${asOf}.`);
 for (const a of scheduled) console.log(`  scheduled: ${a.slug} (${a.date})`);
