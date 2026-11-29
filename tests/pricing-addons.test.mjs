@@ -43,3 +43,16 @@ test('plan selection: cards, table headers and every table cell carry the plan',
   for (const row of rows) assert.equal((row.match(/data-plan-col="/g) || []).length, 3);
   assert.match(html, /<script src="assets\/js\/pricing-plans\.js"/);
 });
+
+test('plan highlight is about 15% lighter/darker than the page (ocean-200 light, ocean-800 dark)', () => {
+  assert.match(html, /data-\[selected\]:bg-ocean-200/);
+  assert.match(html, /dark:data-\[selected\]:bg-ocean-800/);
+  assert.doesNotMatch(html, /data-\[selected\]:bg-ocean-50\b|bg-ocean-950\/60/);
+});
+
+test('whole plan card and table column are clickable areas', () => {
+  for (const plan of ['supplier', 'project', 'enterprise']) {
+    assert.match(html, new RegExp(`data-plan-card="${plan}"[^>]*class="[^"]*cursor-pointer`));
+  }
+  assert.match(html, /<td data-plan-col="supplier"[^>]*class="[^"]*cursor-pointer/);
+});

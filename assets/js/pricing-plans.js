@@ -1,5 +1,8 @@
-// Pricing page: choosing a plan by its name (card title or table header)
-// highlights that plan's card and its column in the comparison table.
+// Pricing page: choosing a plan highlights that plan's card and its column in
+// the comparison table. A click anywhere on a plan card or a table column
+// selects it; the plan-name buttons keep it reachable by keyboard and screen
+// readers. Links inside the card (inquiry, pilot request) still do their own
+// job — the click is never cancelled, it only also selects the plan.
 // The page ships with Project selected, so it reads the same without JS.
 (() => {
   const buttons = document.querySelectorAll('[data-plan-select]');
@@ -12,5 +15,8 @@
     });
   };
 
-  buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.planSelect)));
+  document.addEventListener('click', (e) => {
+    const area = e.target.closest('[data-plan-card], [data-plan-col]');
+    if (area) select(area.dataset.planCard || area.dataset.planCol);
+  });
 })();
