@@ -29,3 +29,12 @@ test('the comparison table says 구성, not 플랜', () => {
   const table = read('harborproof-pricing.html').split('id="compare"')[1].split('</table>')[0];
   assert.doesNotMatch(table, /플랜/);
 });
+
+test('comparison table opens with a pilot-stage notice that features roll out over time', () => {
+  const html = read('harborproof-pricing.html');
+  const compare = html.slice(html.indexOf('id="compare"'), html.indexOf('<table', html.indexOf('id="compare"')));
+  const note = compare.match(/<p data-pilot-notice[\s\S]*?<\/p>/)?.[0] ?? '';
+  const t = note.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(t, /파일럿 단계/);
+  assert.match(t, /순차적으로 제공/);
+});
