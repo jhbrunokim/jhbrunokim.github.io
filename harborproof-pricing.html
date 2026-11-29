@@ -9,7 +9,7 @@
     <!-- SEO Meta Tags -->
     <meta
       name="description"
-      content="HarborProof의 구성(Supplier · Project · Enterprise), 운영 환경, 추가 구성과 유료 파일럿 도입 절차를 비교해 안내합니다."
+      content="HarborProof의 구성(Supplier · Project · Enterprise), 추가 기능과 유료 파일럿 도입 절차를 비교해 안내합니다."
     />
     <meta name="author" content="Gwangmyung Maritime" />
 
@@ -21,7 +21,7 @@
     <meta property="og:title" content="HarborProof 구성과 도입 - 광명마리타임" />
     <meta
       property="og:description"
-      content="HarborProof의 구성(Supplier · Project · Enterprise), 운영 환경, 추가 구성과 유료 파일럿 도입 절차를 비교해 안내합니다."
+      content="HarborProof의 구성(Supplier · Project · Enterprise), 추가 기능과 유료 파일럿 도입 절차를 비교해 안내합니다."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gmmaritime.com/harborproof-pricing.html" />
@@ -36,7 +36,7 @@
     <meta name="twitter:title" content="HarborProof 구성과 도입 - 광명마리타임" />
     <meta
       name="twitter:description"
-      content="HarborProof의 구성(Supplier · Project · Enterprise), 운영 환경, 추가 구성과 유료 파일럿 도입 절차를 비교해 안내합니다."
+      content="HarborProof의 구성(Supplier · Project · Enterprise), 추가 기능과 유료 파일럿 도입 절차를 비교해 안내합니다."
     />
     <meta name="twitter:image" content="https://gmmaritime.com/resource/og-image.png" />
 
@@ -102,7 +102,7 @@
         "@type": "WebPage",
         "name": "HarborProof 구성과 도입 — 광명마리타임",
         "url": "https://gmmaritime.com/harborproof-pricing.html",
-        "description": "HarborProof의 구성(Supplier · Project · Enterprise), 운영 환경, 추가 구성과 유료 파일럿 도입 절차를 비교해 안내합니다.",
+        "description": "HarborProof의 구성(Supplier · Project · Enterprise), 추가 기능과 유료 파일럿 도입 절차를 비교해 안내합니다.",
         "isPartOf": {
           "@type": "WebSite",
           "url": "https://gmmaritime.com",
@@ -202,66 +202,78 @@
       </div>
     </section>
 
-    <!-- Operating environment -->
-    <section class="py-20 md:py-24 bg-slate-50 dark:bg-slate-950">
-      <div class="max-w-7xl mx-auto px-6">
-        <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white [word-break:keep-all]">운영 환경</h2>
-        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">어느 구성에서든 운영 환경을 고를 수 있고, 어떤 환경을 고르든 기본 보안 수준은 같습니다. 달라지는 것은 데이터를 두는 위치와 운영 방식이며, 클라우드 외의 환경은 도입할 때 협의합니다.</p>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-6">
-            <i data-lucide="cloud" class="w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">클라우드 <span class="ml-1 text-sm font-medium text-slate-500">기본</span></h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">별도 구축 없이 바로 시작합니다.</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-6">
-            <i data-lucide="map-pin" class="w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">지역 지정 · 전용 환경</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">데이터를 둘 지역을 정하거나, 우리 조직만 쓰는 환경으로 운영합니다.</p>
-          </div>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-6">
-            <i data-lucide="shield" class="w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">폐쇄망 · 사내 설치</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">외부 클라우드를 쓰기 어려운 곳을 위해 사내에 설치합니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Add-ons -->
-    <section class="py-20 md:py-24 bg-white dark:bg-slate-900">
+    <section id="addons" class="scroll-mt-24 py-20 md:py-24 bg-slate-50 dark:bg-slate-950">
       <div class="max-w-7xl mx-auto px-6">
-        <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white [word-break:keep-all]">필요할 때 더하는 구성</h2>
-        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">어느 구성에나 더할 수 있습니다. 추가 구성을 쓰지 않거나 해지해도 기본 규정 대응 기능은 그대로 유지됩니다.</p>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8">
-            <i data-lucide="chart-line" class="w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <h3 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">Intelligence</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">
-              <li>규정 변경이 여러 선박 · 제품군에 미치는 영향 분석</li>
-              <li>선급 간 요구 비교와 예정된 규정 변화 대비</li>
-              <li>경영 · 포트폴리오 관점의 보고서</li>
-              <li>계약한 범위의 데이터를 외부 시스템에서 활용</li>
-            </ul>
-          </div>
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8">
-            <i data-lucide="life-buoy" class="w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <h3 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">전문 지원</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">
-              <li>적용 범위와 준비 상태 진단</li>
-              <li>기존 자료 정리와 이관</li>
-              <li>문서 · 증빙 검토 지원</li>
-            </ul>
-            <p class="mt-4 text-xs text-slate-500 dark:text-slate-500 [word-break:keep-all]">소프트웨어와 별도로 계약하며, 선급의 승인 판단을 대신하지 않습니다.</p>
-          </div>
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8">
-            <i data-lucide="handshake" class="w-6 h-6 text-ocean-700 dark:text-ocean-300"></i>
-            <h3 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">파트너 연계</h3>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">
-              <li>조사 범위에 맞는 협력 조사 업체 연결</li>
-              <li>파트너는 고객이 허용한 자료만 다룸</li>
-            </ul>
-            <p class="mt-4 text-xs text-slate-500 dark:text-slate-500 [word-break:keep-all]">협력 업체는 광명마리타임의 자체 기준으로 선정하며, 선급 인증과는 무관합니다.</p>
-          </div>
+        <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white [word-break:keep-all]">추가 기능</h2>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">어느 구성에나 필요한 만큼 더할 수 있습니다. 기본 운영 환경은 클라우드이며, 추가 기능을 쓰지 않거나 해지해도 기본 규정 대응 기능은 그대로 유지됩니다. 범위와 조건은 상담 후 견적으로 안내해 드립니다.</p>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="harborproof-addon-intelligence.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="chart-line" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">Intelligence</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">여러 선박 영향 분석, 선급 간 비교, 고급 보고서</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-storage.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="hard-drive" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">저장 용량 추가</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">구성별 기본 제공 용량, 더 필요하면 추가</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-premium-support.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="life-buoy" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">프리미엄 지원</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">응답 기준을 정한 전담 지원</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-api.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="plug" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">외부 API 연동</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">계약 범위의 데이터를 사내 시스템에서 활용</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-sso.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="key-round" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">사내 시스템 · SSO 연동</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">사내 계정 로그인, 사내 시스템 연결</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-custom-templates.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="file-pen-line" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">맞춤 양식 · 내부 기준</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">회사 고유 조사 양식과 내부 규정 추가</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-dedicated.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="map-pin" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">지역 지정 · 전용 환경</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">데이터 저장 지역 지정, 고객 전용 인프라</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-air-gapped.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="shield" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">폐쇄망 · 사내 설치</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">외부 클라우드를 쓸 수 없는 조직용</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-customer-keys.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="lock-keyhole" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">고객 관리 암호화 키</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">고객이 직접 관리하는 키로 보호</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-expert-services.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="compass" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">전문 지원</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">진단, 자료 이관, 문서 · 증빙 검토</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
+          <a href="harborproof-addon-partners.html" class="group relative flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-ocean-700 dark:hover:border-ocean-300 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean-500">
+            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-ocean-50 dark:bg-ocean-950"><i data-lucide="handshake" class="w-5 h-5 text-ocean-700 dark:text-ocean-300"></i></span>
+            <span class="mt-5 text-lg font-bold text-slate-900 dark:text-white [word-break:keep-all]">파트너 연계</span>
+            <span class="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">조사 범위에 맞는 협력 업체 연결</span>
+            <span class="mt-6 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 text-ocean-700 dark:text-ocean-300 group-hover:border-ocean-700 dark:group-hover:border-ocean-300" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+          </a>
         </div>
       </div>
     </section>
@@ -270,7 +282,7 @@
     <section id="compare" class="scroll-mt-24 py-20 md:py-24 bg-slate-50 dark:bg-slate-950">
       <div class="max-w-7xl mx-auto px-6">
         <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white [word-break:keep-all]">구성 비교</h2>
-        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">구성마다 포함되는 기능입니다. 전용 환경처럼 회사마다 구축이 필요한 항목은 도입할 때 협의합니다.</p>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">구성마다 포함되는 기능입니다. “추가 기능”으로 표시된 항목은 필요할 때 더할 수 있고, 회사마다 구축이 필요한 항목은 도입할 때 협의합니다.</p>
         <div class="relative mt-12 max-h-[80vh] overflow-auto lg:max-h-none lg:overflow-clip rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
           <table class="w-full min-w-[36rem] border-collapse">
             <caption class="sr-only">HarborProof 구성별 포함 기능</caption>
@@ -483,6 +495,12 @@
                 <td class="px-4 py-3 text-center"><i data-lucide="check" class="mx-auto w-5 h-5 text-ocean-700 dark:text-ocean-300" aria-hidden="true"></i><span class="sr-only">포함</span></td>
               </tr>
               <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
+                <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">기본 제공 저장 용량</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">구성마다 기본 저장 용량이 들어 있고, 더 필요하면 추가할 수 있습니다.</span></th>
+                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">○○GB</td>
+                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">○○GB</td>
+                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">○○GB</td>
+              </tr>
+              <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
                 <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">여러 선박 프로젝트 통합 관리</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">여러 선박 프로젝트를 조직 단위로 함께 관리합니다.</span></th>
                 <td class="px-4 py-3 text-center text-slate-400" aria-label="해당 없음">—</td>
                 <td class="px-4 py-3 text-center text-slate-400" aria-label="해당 없음">—</td>
@@ -490,39 +508,39 @@
               </tr>
               <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
                 <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">데이터 저장 지역 지정</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">데이터를 저장할 지역을 정해 운영합니다.</span></th>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
               </tr>
               <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
                 <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">고객 전용 환경</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">우리 조직만 쓰는 별도 운영 환경입니다.</span></th>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
               </tr>
               <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
                 <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">폐쇄망 · 사내 설치</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">외부 클라우드를 쓰기 어려운 곳을 위해 사내나 폐쇄망에 설치합니다.</span></th>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
               </tr>
               <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
                 <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">고객 관리 암호화 키</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">고객이 관리하는 키로 데이터를 보호합니다.</span></th>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
               </tr>
               <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
                 <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">사내 시스템 · 로그인 연동</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">사내 시스템이나 사내 로그인 체계와 연결합니다.</span></th>
-                <td class="px-4 py-3 text-center text-slate-400" aria-label="해당 없음">—</td>
-                <td class="px-4 py-3 text-center text-slate-400" aria-label="해당 없음">—</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><i data-lucide="check" class="mx-auto w-5 h-5 text-ocean-700 dark:text-ocean-300" aria-hidden="true"></i><span class="sr-only">포함</span></td>
               </tr>
               <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
                 <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">회사 고유 양식 · 내부 기준</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">회사 고유의 조사 양식이나 내부 기준을 표준 양식에 더합니다.</span></th>
-                <td class="px-4 py-3 text-center text-slate-400" aria-label="해당 없음">—</td>
-                <td class="px-4 py-3 text-center text-slate-400" aria-label="해당 없음">—</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><i data-lucide="check" class="mx-auto w-5 h-5 text-ocean-700 dark:text-ocean-300" aria-hidden="true"></i><span class="sr-only">포함</span></td>
               </tr>
             </tbody>
             <tbody>
@@ -553,9 +571,9 @@
               </tr>
               <tr class="border-b border-slate-200 dark:border-slate-700 last:border-b-0">
                 <th scope="row" class="sticky left-0 lg:static bg-white dark:bg-slate-900 px-4 py-3 text-left font-normal align-top"><span class="block font-medium text-slate-900 dark:text-white">전용 환경 운영 지원</span><span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400 [word-break:keep-all]">전용 · 폐쇄망 환경의 설치 · 업데이트 · 운영을 지원합니다.</span></th>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
-                <td class="px-4 py-3 text-center text-sm text-slate-600 dark:text-slate-400 whitespace-nowrap">도입 시 협의</td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
+                <td class="px-4 py-3 text-center"><a href="#addons" class="text-sm font-medium text-ocean-700 dark:text-ocean-300 underline-offset-4 hover:underline whitespace-nowrap">추가 기능</a></td>
               </tr>
             </tbody>
           </table>
