@@ -74,6 +74,10 @@ class LayoutManager {
   // page links at this page's language.
   localizeComponentLinks() {
     if (this.pageLang() === 'ko') return;
+    // Items that lead to Korean-only pages stay off the translated pages
+    // (build-pages does the same for page content).
+    document.querySelectorAll('#navbar-placeholder [data-ko-only], #footer-placeholder [data-ko-only]')
+      .forEach((el) => el.remove());
     ['navbar-placeholder', 'footer-placeholder', 'country-modal-placeholder', 'contact-modal']
       .map((id) => document.getElementById(id))
       .filter(Boolean)
@@ -328,7 +332,8 @@ class LayoutManager {
       // articles.html / article.html → Insights) and, on services.html,
       // maritime.html and the five service pages, the dropdown toggle
       const fileName = window.location.pathname.split('/').pop();
-      setActive(isArticlesPage ? 'articles.html' : fileName);
+      const isHarborProofPage = /^harborproof(-pricing)?\.html$/.test(fileName);
+      setActive(isArticlesPage ? 'articles.html' : isHarborProofPage ? 'harborproof.html' : fileName);
       return;
     }
 
