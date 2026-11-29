@@ -37,6 +37,8 @@ export const KO_ONLY_PAGES = [
   'harborproof-addon-custom-templates.html',
   'harborproof-addon-expert-services.html',
 ];
+// 사이트맵에 싣는 한국어 전용 페이지 (404 는 제외)
+export const PUBLISHED_KO_ONLY = KO_ONLY_PAGES.filter((f) => f !== '404.html');
 // 개인정보처리방침은 한국어 · 영어만 있습니다. 중문 · 일문 페이지도 영문판(en/)으로 링크합니다.
 export const PRIVACY_PAGE = 'privacy-policy.html';
 
